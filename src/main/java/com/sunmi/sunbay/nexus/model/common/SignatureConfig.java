@@ -14,7 +14,7 @@ public class SignatureConfig {
 
     /**
      * Whether to use SUNBAY platform signature configuration.
-     * When true, platform configuration is used and entryLocation/threshold are ignored.
+     * When true, platform configuration is used and entryLocation/threshold/allowSkip are ignored.
      * When false, the configuration provided in this request is used.
      * Default: true (optional)
      */
@@ -33,4 +33,11 @@ public class SignatureConfig {
      * When not provided, signature is collected for all amounts. (optional)
      */
     private Integer threshold;
+
+    /**
+     * Whether the terminal signature page shows a Skip button. Only effective when useHostConfig is false.
+     * true: show the Skip button; false: hide the Skip button; not provided or null: use the terminal setting.
+     * There is no default value. Supported from Tapro v1.0.6; earlier versions ignore this field. (optional)
+     */
+    private Boolean allowSkip;
 }
