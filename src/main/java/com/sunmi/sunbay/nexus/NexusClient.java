@@ -451,6 +451,75 @@ public class NexusClient implements AutoCloseable {
     }
 
     /**
+     * Create checkout session ({@code POST /v2/checkout/session/create}). The session type decides where the
+     * customer pays: hosted page, element or SDK.
+     *
+     * @param request create session request
+     * @return create session response
+     * @throws SunbayBusinessException if the request is invalid or the API returns a business
+     *         error code
+     * @throws SunbayNetworkException  if a network, timeout or HTTP error occurs
+     */
+    public CreateCheckoutSessionV2Response createCheckoutSessionV2(CreateCheckoutSessionV2Request request) {
+        if (request == null) {
+            throw new SunbayBusinessException(ApiConstants.ERROR_CODE_PARAMETER_ERROR,
+                    "CreateCheckoutSessionV2Request cannot be null", null);
+        }
+        return httpClient.post(ApiConstants.PATH_CHECKOUT_SESSION_CREATE_V2, request, CreateCheckoutSessionV2Response.class);
+    }
+
+    /**
+     * Query a checkout session ({@code POST /v2/checkout/session/query}).
+     *
+     * @param request query session request
+     * @return session status and transaction information
+     * @throws SunbayBusinessException if the request is invalid or the API returns a business
+     *         error code
+     * @throws SunbayNetworkException  if a network, timeout or HTTP error occurs
+     */
+    public QueryCheckoutSessionV2Response queryCheckoutSessionV2(QueryCheckoutSessionV2Request request) {
+        if (request == null) {
+            throw new SunbayBusinessException(ApiConstants.ERROR_CODE_PARAMETER_ERROR,
+                    "QueryCheckoutSessionV2Request cannot be null", null);
+        }
+        return httpClient.post(ApiConstants.PATH_CHECKOUT_SESSION_QUERY_V2, request, QueryCheckoutSessionV2Response.class);
+    }
+
+    /**
+     * Expire (close) a checkout session ({@code POST /v2/checkout/session/expire}).
+     *
+     * @param request expire session request
+     * @return expire session response
+     * @throws SunbayBusinessException if the request is invalid or the API returns a business
+     *         error code
+     * @throws SunbayNetworkException  if a network, timeout or HTTP error occurs
+     */
+    public ExpireCheckoutSessionV2Response expireCheckoutSessionV2(ExpireCheckoutSessionV2Request request) {
+        if (request == null) {
+            throw new SunbayBusinessException(ApiConstants.ERROR_CODE_PARAMETER_ERROR,
+                    "ExpireCheckoutSessionV2Request cannot be null", null);
+        }
+        return httpClient.post(ApiConstants.PATH_CHECKOUT_SESSION_EXPIRE_V2, request, ExpireCheckoutSessionV2Response.class);
+    }
+
+    /**
+     * Online refund ({@code POST /v2/checkout/payment/refund}).
+     *
+     * @param request online refund request
+     * @return online refund response
+     * @throws SunbayBusinessException if the request is invalid or the API returns a business
+     *         error code
+     * @throws SunbayNetworkException  if a network, timeout or HTTP error occurs
+     */
+    public OnlineRefundV2Response onlineRefundV2(OnlineRefundV2Request request) {
+        if (request == null) {
+            throw new SunbayBusinessException(ApiConstants.ERROR_CODE_PARAMETER_ERROR,
+                    "OnlineRefundV2Request cannot be null", null);
+        }
+        return httpClient.post(ApiConstants.PATH_CHECKOUT_PAYMENT_REFUND_V2, request, OnlineRefundV2Response.class);
+    }
+
+    /**
      * Close client and release resources
      */
     public void close() {

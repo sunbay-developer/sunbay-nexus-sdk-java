@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * Request for {@code POST /v1/checkout/expire-session} (Expire/close a checkout session).
  *
- * @see <a href="https://docs.sunbay-dev.com/zh/refspec/online/checkout/expire-session">Expire checkout session</a>
+ * @see <a href="https://docs.sunbay.dev/zh/refspec/online/checkout/expire-session">Expire checkout session</a>
  * @since 2026-08-03
  */
 @Data

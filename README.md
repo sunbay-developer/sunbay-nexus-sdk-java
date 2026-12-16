@@ -238,6 +238,71 @@ BatchCloseRequest request = BatchCloseRequest.builder()
 BatchCloseResponse response = client.batchClose(request);
 ```
 
+### Online Checkout APIs (v2)
+
+These methods call the v2 endpoints and coexist with the v1 checkout endpoints.
+
+- `createCheckoutSessionV2(CreateCheckoutSessionV2Request)` - Create checkout session (`POST /v2/checkout/session/create`)
+- `queryCheckoutSessionV2(QueryCheckoutSessionV2Request)` - Query checkout session (`POST /v2/checkout/session/query`)
+- `expireCheckoutSessionV2(ExpireCheckoutSessionV2Request)` - Expire checkout session (`POST /v2/checkout/session/expire`)
+- `onlineRefundV2(OnlineRefundV2Request)` - Online refund (`POST /v2/checkout/payment/refund`)
+
+**Example: Create Checkout Session**
+
+```java
+CreateCheckoutSessionV2Request request = CreateCheckoutSessionV2Request.builder()
+    .appId("app_123456")
+    .merchantId("mch_789012")
+    .referenceOrderId("ORDER" + System.currentTimeMillis())
+    .amount(CheckoutAmountV2.builder()
+        .orderAmount(1000)  // 10.00 USD in cents
+        .priceCurrency("USD")
+        .build())
+    .description("Online order")
+    .sessionType("hosted_page")
+    .build();
+
+CreateCheckoutSessionV2Response response = client.createCheckoutSessionV2(request);
+String checkoutUrl = response.getCheckoutUrl();
+```
+
+**Example: Query and Expire Checkout Session**
+
+```java
+QueryCheckoutSessionV2Response session = client.queryCheckoutSessionV2(
+    QueryCheckoutSessionV2Request.builder()
+        .appId("app_123456")
+        .merchantId("mch_789012")
+        .sessionId(response.getSessionId())
+        .build());
+
+ExpireCheckoutSessionV2Response expired = client.expireCheckoutSessionV2(
+    ExpireCheckoutSessionV2Request.builder()
+        .appId("app_123456")
+        .merchantId("mch_789012")
+        .sessionId(response.getSessionId())
+        .reason("Customer cancelled")
+        .build());
+```
+
+**Example: Online Refund**
+
+```java
+OnlineRefundV2Request request = OnlineRefundV2Request.builder()
+    .appId("app_123456")
+    .merchantId("mch_789012")
+    .transactionRequestId("REFUND_" + System.currentTimeMillis())
+    .originalTransactionId("TXN20231119001")
+    .amount(CheckoutAmountV2.builder()
+        .orderAmount(500)
+        .priceCurrency("USD")
+        .build())
+    .description("Customer refund")
+    .build();
+
+OnlineRefundV2Response response = client.onlineRefundV2(request);
+```
+
 ## Exception Handling
 
 The SDK throws two types of exceptions:

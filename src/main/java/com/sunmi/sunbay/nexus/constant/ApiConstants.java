@@ -101,6 +101,14 @@ public class ApiConstants {
     public static final String PATH_CHECKOUT_SALE = COMMON_PREFIX + "/checkout/sale";
     public static final String PATH_CHECKOUT_REFUND = COMMON_PREFIX + "/checkout/refund";
 
+    /**
+     * Online checkout v2 API paths
+     */
+    public static final String PATH_CHECKOUT_SESSION_CREATE_V2 = "/v2/checkout/session/create";
+    public static final String PATH_CHECKOUT_SESSION_QUERY_V2 = "/v2/checkout/session/query";
+    public static final String PATH_CHECKOUT_SESSION_EXPIRE_V2 = "/v2/checkout/session/expire";
+    public static final String PATH_CHECKOUT_PAYMENT_REFUND_V2 = "/v2/checkout/payment/refund";
+
     private ApiConstants() {
     }
 }
