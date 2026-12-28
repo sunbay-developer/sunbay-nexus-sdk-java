@@ -244,6 +244,28 @@ public class NexusClient implements AutoCloseable {
     }
 
     /**
+     * Get transaction report
+     * <p>
+     * Returns a pre-signed download URL (valid for 30 minutes) for the daily transaction
+     * report of an application. The file is a gzip-compressed CSV encrypted with your PGP
+     * public key. Business error code {@code C32} means the report is not ready yet.
+     * </p>
+     *
+     * @param request transaction report request
+     * @return transaction report response containing the download URL and file metadata
+     * @throws SunbayBusinessException if the request is invalid or the API returns a business
+     *         error code
+     * @throws SunbayNetworkException  if a network, timeout or HTTP error occurs
+     */
+    public TransactionReportResponse getTransactionReport(TransactionReportRequest request) {
+        if (request == null) {
+            throw new SunbayBusinessException(ApiConstants.ERROR_CODE_PARAMETER_ERROR,
+                    "TransactionReportRequest cannot be null", null);
+        }
+        return httpClient.get(ApiConstants.PATH_TRANSACTION_REPORTS, request, TransactionReportResponse.class);
+    }
+
+    /**
      * Batch query
      * <p>
      * Query batch summary data, returns statistics grouped by channel code and

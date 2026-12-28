@@ -20,14 +20,14 @@ Official Java SDK for Sunbay Payment Platform
 <dependency>
     <groupId>com.sunmi</groupId>
     <artifactId>sunbay-nexus-sdk-java</artifactId>
-    <version>1.1.2</version>
+    <version>1.1.3</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```gradle
-implementation 'com.sunmi:sunbay-nexus-sdk-java:1.1.2'
+implementation 'com.sunmi:sunbay-nexus-sdk-java:1.1.3'
 ```
 
 ## Quick Start
@@ -213,6 +213,28 @@ QueryResponse response = client.query(request);
 
 - `query(QueryRequest)` - Query transaction
 - `batchQuery(BatchQueryRequest)` - Batch query
+- `getTransactionReport(TransactionReportRequest)` - Get transaction report (`GET /v1/transaction/reports`), returns a download URL for the daily transaction report
+
+### Transaction report
+
+`getTransactionReport` returns a pre-signed `fileUrl` (valid for 30 minutes). Download it with a plain
+HTTP GET, without extra headers, then compare the SHA-256 of the file with `sha256`. The file is a
+gzip-compressed CSV encrypted with your PGP public key (`.csv.gz.pgp`). `PgpUtil` is a reference helper
+that calls the `gpg` executable (GnuPG 2.x) with file paths. It is not used by the client and adds no
+dependency. Decompress the decrypted file with `java.util.zip.GZIPInputStream`.
+
+```java
+TransactionReportResponse report = client.getTransactionReport(
+    TransactionReportRequest.builder()
+        .appId("app_123456")
+        .reportDate("20261221")  // yyyyMMdd, a past date in your time zone
+        .build());
+
+// download report.getFileUrl() to report.csv.gz.pgp, then:
+PgpUtil.decrypt("report.csv.gz.pgp", "private.asc", "report.csv.gz", null);  // passphrase or null
+```
+
+The business error code `C32` means the report is not ready yet. Try again later.
 
 ### Merchant APIs
 

@@ -74,6 +74,7 @@ public class ApiConstants {
     public static final String PATH_TIP_ADJUST = SEMI_INTEGRATION_PREFIX + "/transaction/tip-adjust";
     public static final String PATH_QUERY = COMMON_PREFIX + "/transaction/query";
     public static final String PATH_LIST_TRANSACTIONS = COMMON_PREFIX + "/transaction/list";
+    public static final String PATH_TRANSACTION_REPORTS = COMMON_PREFIX + "/transaction/reports";
 
     /**
      * Settlement API paths
